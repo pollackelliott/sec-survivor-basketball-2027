@@ -26,8 +26,9 @@ body.grid-expanded::before,body.grid-expanded .wrap{visibility:hidden;}
 .full-grid-table table.grid th.strike-head,.full-grid-table table.grid td.strike-cell{width:var(--fg-str-width);min-width:0;max-width:var(--fg-str-width);box-sizing:border-box;padding:8px 1px;left:var(--fg-name-width);}
 .full-grid-table table.grid th.wk-head{width:auto;min-width:0;padding:10px 0;font-size:9px;letter-spacing:0;}
 .full-grid-table table.grid tbody td.pick{min-width:0;padding:8px 0;font-size:clamp(7px,1.8vw,11px);letter-spacing:-.025em;overflow:hidden;text-overflow:ellipsis;}
-.full-grid-table table.grid .name-cell .name-text{font-size:clamp(8px,2vw,11px);max-width:calc(100% - 9px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-.full-grid-table table.grid .name-cell .team-dot{width:7px;height:7px;}
+.full-grid-table table.grid .name-cell .name-inner{gap:3px;}
+.full-grid-table table.grid .name-cell .name-text{font-size:clamp(8px,2vw,11px);max-width:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.full-grid-table table.grid .name-cell .team-dot{width:7px;height:7px;flex-basis:7px;}
 .full-grid-table table.grid td.strike-cell{font-size:10px;}
 .full-grid-table table.grid tr.placeholder-row td{height:31px;}
 /* Football has no strikes column, and uses a left-aligned name/fandom pair. */
