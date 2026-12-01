@@ -78,7 +78,7 @@ function teamIsEligibleLocal(w,team){const gs=gamesForTeam(w,team);if(w===1)retu
 function gameOpponent(g,team){return g.home===team?g.away:g.home;}
 function teamScheduleText(w,team){
   const gs=gamesForTeam(w,team).slice().sort(function(a,b){return a.slot==='midweek'?-1:b.slot==='midweek'?1:0;});
-  return gs.map(function(g){return (g.away===team?'at ':'vs. ')+teamDisplay(gameOpponent(g,team));}).join(' · ');
+  return gs.map(function(g){return (g.away===team?'at ':'vs ')+teamDisplay(gameOpponent(g,team));}).join(' · ');
 }
 function pickOptionScheduleHTML(week,team){
   const gs=gamesForTeam(week,team);
@@ -89,7 +89,7 @@ function pickOptionScheduleHTML(week,team){
   const sat=gs.find(function(g){return g.slot==='saturday';});
   function matchup(g){
     if(!g)return '—';
-    return (g.away===team?'at ':'vs. ')+teamDisplay(gameOpponent(g,team));
+    return (g.away===team?'at ':'vs ')+teamDisplay(gameOpponent(g,team));
   }
   return '<div class="opt-schedule"><span class="opt-slot">Midweek:</span> '+esc(matchup(mid))+' <span aria-hidden="true">·</span> <span class="opt-slot">Saturday:</span> '+esc(matchup(sat))+'</div>';
 }
