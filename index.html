@@ -360,8 +360,11 @@ function openPlayer(id){
 }
 
 function gameLine(g,unpicked){
-  const played=!!g.is_final,awayWon=played&&g.winner===g.away,homeWon=played&&g.winner===g.home;
-  function side(team,won,score){return '<div class="game-team '+(won?'winner':'')+'"><span class="game-team-name conference-chip" style="background:'+teamColor(team)+';color:'+teamSecondaryColor(team)+'">'+esc(teamDisplay(team))+'</span>'+(played?' <span class="game-score">'+score+'</span>':'')+'</div>';}
+  const final=!!g.is_final,awayWon=final&&g.winner===g.away,homeWon=final&&g.winner===g.home;
+  // Older syncs may have stored pregame 0-0. Until at least one point
+  // is recorded, an unfinished 0-0 cannot be distinguished from that placeholder.
+  const hasScores=Number.isFinite(g.away_score)&&Number.isFinite(g.home_score)&&(final||g.away_score!==0||g.home_score!==0);
+  function side(team,won,score){return '<div class="game-team '+(won?'winner':'')+'"><span class="game-team-name conference-chip" style="background:'+teamColor(team)+';color:'+teamSecondaryColor(team)+'">'+esc(teamDisplay(team))+'</span>'+(hasScores?' <span class="game-score">'+score+'</span>':'')+'</div>';}
   return '<div class="game-row'+(unpicked?' unpicked':'')+'">'+side(g.away,awayWon,g.away_score)+'<div class="game-at">@</div>'+side(g.home,homeWon,g.home_score)+'</div>';
 }
 function openWeek(week){
