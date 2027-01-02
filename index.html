@@ -95,6 +95,13 @@
   .admin-pick-tally th{font-weight:700;color:var(--text-dim);}
   .admin-pick-tally th:last-child,.admin-pick-tally td:last-child{text-align:right;font-variant-numeric:tabular-nums;}
   .admin-pick-tally tr:last-child td{border-bottom:0;}
+  /* Inset pick tiles retain the original cell dimensions and result colors. */
+  table.grid tbody td.pick.has-pick{position:relative;background:transparent;}
+  table.grid tbody td.pick.has-pick .pick-tile{position:absolute;inset:2px;display:flex;align-items:center;justify-content:center;border-radius:4px;white-space:nowrap;pointer-events:none;text-decoration:inherit;}
+  table.grid tbody td.pick.has-pick.strike .pick-tile{background:rgba(242,194,48,.18);}
+  table.grid tbody td.pick.has-pick.loss .pick-tile{background:rgba(226,104,92,.18);}
+  table.grid tbody td.pick.has-pick.strike.out .pick-tile{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px;}
+  table.grid tbody td.pick.has-pick.loss .pick-tile{text-decoration:line-through;}
 </style>
 <link rel="stylesheet" href="full-grid.css">
 </head>
@@ -305,7 +312,7 @@ function renderGrid(){
         continue;
       }
       const outHere=p.eliminatedWeek===w;
-      cells+='<td class="pick '+pickCellClass(status,outHere)+'" data-week="'+w+'" style="'+pickStyle(status,pick)+'" title="'+esc(teamScheduleText(w,pick))+'">'+esc(teamAbbr(pick))+'</td>';
+      cells+='<td class="pick has-pick '+pickCellClass(status,outHere)+'" data-week="'+w+'" title="'+esc(teamScheduleText(w,pick))+'"><span class="pick-tile" style="'+pickStyle(status,pick)+'">'+esc(teamAbbr(pick))+'</span><span aria-hidden="true" style="visibility:hidden">'+esc(teamAbbr(pick))+'</span></td>';
     }
     const fanStyle=p.fanOf?'--tc:'+teamColor(p.fanOf)+';--tc2:'+teamSecondaryColor(p.fanOf):'';
     return '<tr class="'+(p.alive?'':'dead')+'" data-player="'+p.id+'"><td class="name-cell" data-player="'+p.id+'"><div class="name-inner"><div class="team-dot '+(p.fanOf?'':'empty-fan')+'" style="'+fanStyle+'"></div><div class="name-text">'+esc(p.name)+'</div></div></td><td class="strike-cell">'+(p.alive?esc(p.strikes):'')+'</td>'+cells+'</tr>';
