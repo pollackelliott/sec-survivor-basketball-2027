@@ -125,9 +125,11 @@ def parse_event(event: dict) -> dict:
 
     away_name = team_name(away)
     home_name = team_name(home)
-    away_score = score(away)
-    home_score = score(home)
     completed = bool(status_type.get("completed"))
+    # ESPN may supply a 0-0 placeholder before tipoff, not a real score.
+    pregame = status_type.get("state") == "pre" and not completed
+    away_score = None if pregame else score(away)
+    home_score = None if pregame else score(home)
 
     winner = None
     if completed and away_score is not None and home_score is not None:

@@ -35,6 +35,42 @@ class ScoreSyncTests(unittest.TestCase):
     def test_normalizes_espn_ole_miss_name(self):
         self.assertEqual(score_sync.normalize_name("Mississippi"), "Ole Miss")
 
+    def test_pregame_score_placeholders_are_not_saved(self):
+        parsed = score_sync.parse_event(self.score_event("pre", False, "0", "0"))
+        self.assertIsNone(parsed["away_score"])
+        self.assertIsNone(parsed["home_score"])
+        self.assertFalse(parsed["is_final"])
+        self.assertIsNone(parsed["winner"])
+
+    def test_in_progress_scores_do_not_assign_a_winner(self):
+        for away, home in [("0", "5"), ("42", "38"), ("30", "30"), ("0", "0")]:
+            with self.subTest(away=away, home=home):
+                parsed = score_sync.parse_event(self.score_event("in", False, away, home))
+                self.assertEqual(parsed["away_score"], int(away))
+                self.assertEqual(parsed["home_score"], int(home))
+                self.assertFalse(parsed["is_final"])
+                self.assertIsNone(parsed["winner"])
+
+    def test_completed_scores_assign_the_winner(self):
+        parsed = score_sync.parse_event(self.score_event("post", True, "81", "72"))
+        self.assertEqual(parsed["away_score"], 81)
+        self.assertEqual(parsed["home_score"], 72)
+        self.assertTrue(parsed["is_final"])
+        self.assertEqual(parsed["winner"], "LSU")
+
+    @staticmethod
+    def score_event(state, completed, away_score, home_score):
+        return {
+            "id": "score-test", "date": "2027-01-02T18:00:00Z",
+            "competitions": [{
+                "competitors": [
+                    {"homeAway": "away", "team": {"location": "LSU"}, "score": away_score},
+                    {"homeAway": "home", "team": {"location": "Alabama"}, "score": home_score},
+                ],
+                "status": {"type": {"state": state, "completed": completed}},
+            }],
+        }
+
     def test_match_requires_same_home_and_away(self):
         game = {
             "week": 2,
